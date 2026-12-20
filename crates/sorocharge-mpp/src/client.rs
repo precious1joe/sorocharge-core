@@ -72,12 +72,6 @@ fn parse_expires(expires: Option<&str>) -> Result<u64, MppError> {
         Some(s) => parse_rfc3339(s).ok_or_else(|| MppError::InvalidChallenge {
             reason: format!("malformed expires field: expected RFC 3339 timestamp, got: {s}"),
         }),
-        Some(s) => DateTime::parse_from_rfc3339(s)
-            .ok()
-            .map(|dt| dt.with_timezone(&Utc))
-            .ok_or_else(|| MppError::InvalidChallenge {
-                reason: format!("malformed expires field: expected RFC 3339 timestamp, got: {s}"),
-            }),
     }
 }
 
@@ -95,7 +89,6 @@ pub(crate) fn find_payment_challenge(
         if !header_str.to_lowercase().starts_with("payment") {
             continue;
         }
-        return crate::header::parse_payment_auth_params(header_str);
         let params = crate::header::parse_payment_auth_params(header_str)?;
         return Ok(params);
     }
