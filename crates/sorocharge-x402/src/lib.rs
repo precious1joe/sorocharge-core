@@ -29,4 +29,6 @@ pub use types::{
 #[doc(hidden)]
 pub mod fuzzing {
     pub use crate::tx::{parse_payment_transaction, TransferArgs};
+    pub use crate::facilitator::validate_request_offline;
+    pub use crate::types::VerifyRequest;
 }
