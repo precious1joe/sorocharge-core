@@ -62,10 +62,10 @@ pub(crate) const MAX_TRANSACTION_XDR_DEPTH: u32 = 100;
 
 pub fn decode_credential_and_charge_request(
     json_str: &str,
-) -> Result<(crate::types::Credential, crate::types::ChargeRequest), String> {
-    let credential: crate::types::Credential = serde_json::from_str(json_str)
+) -> Result<(Credential, ChargeRequest), String> {
+    let credential: Credential = serde_json::from_str(json_str)
         .map_err(|e| e.to_string())?;
-    let decoded_req_json = crate::header::decode_base64url_json::<crate::types::ChargeRequest>(&credential.challenge.request)?;
+    let decoded_req_json = crate::header::decode_base64url_json::<ChargeRequest>(&credential.challenge.request)?;
     Ok((credential, decoded_req_json))
 }
 
